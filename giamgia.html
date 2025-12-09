@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khuyến mãi - Mini Bookstore</title>
+  <link rel="stylesheet" href="style_giamgia.css">
+</head>
+<body>
+
+  <main class="sale-page">
+    <!-- Sidebar trái -->
+    <aside class="sidebar">
+      <div class="category">
+        <h4>Danh mục</h4>
+        <div class="cat-list">
+          <button>Văn học</button>
+          <button>Kinh tế</button>
+          <button>Tâm lý - Kỹ năng</button>
+          <button>Thiếu nhi</button>
+          <button>Giáo trình</button>
+          <button>Truyện tranh</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <h4>Bộ lọc</h4>
+        <select>
+          <option>Giá: Tất cả</option>
+          <option>Dưới 100k</option>
+          <option>100k - 300k</option>
+          <option>Trên 300k</option>
+        </select>
+        <button class="btn ghost">Áp dụng</button>
+      </div>
+    </aside>
+
+    <!-- Khu vực sản phẩm khuyến mãi -->
+    <section class="sale-products">
+      <h2>Sách đang khuyến mãi</h2>
+      <div class="product-grid">
+
+        <!-- Card sản phẩm -->
+        <div class="product-card">
+          <div class="discount-badge">-25%</div>
+          <img src="images/book1.jpg" alt="Book 1">
+          <h3>Tôi Tự Học</h3>
+          <p class="price">
+            <span class="old">150.000đ</span>
+            <span class="new">112.500đ</span>
+          </p>
+          <button>Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card">
+          <div class="discount-badge">-15%</div>
+          <img src="images/book2.jpg" alt="Book 2">
+          <h3>Đắc Nhân Tâm</h3>
+          <p class="price">
+            <span class="old">120.000đ</span>
+            <span class="new">102.000đ</span>
+          </p>
+          <button>Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card">
+          <div class="discount-badge">-30%</div>
+          <img src="images/book3.jpg" alt="Book 3">
+          <h3>Tuổi Trẻ Đáng Giá Bao Nhiêu</h3>
+          <p class="price">
+            <span class="old">180.000đ</span>
+            <span class="new">126.000đ</span>
+          </p>
+          <button>Thêm vào giỏ</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
