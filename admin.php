@@ -7,14 +7,27 @@ if (!isset($_SESSION["admin"])) {
 
 include "connect.php";
 
-// Lấy số liệu thống kê
-$totalUsers = $conn->query("SELECT COUNT(*) AS total FROM KhachHang")->fetch_assoc()['total'];
-$totalOrders = $conn->query("SELECT COUNT(*) AS total FROM DonHang")->fetch_assoc()['total'];
-$totalBooks = $conn->query("SELECT COUNT(*) AS total FROM Sach")->fetch_assoc()['total'];
-$totalRevenue = $conn->query("SELECT SUM(TongTien) AS total FROM DonHang")->fetch_assoc()['total'];
+//  khách hàng
+$queryUsers = $conn->query("SELECT COUNT(*) AS total FROM KhachHang");
+$rowUsers = $queryUsers->fetch_assoc();
+$totalUsers = $rowUsers['total'];
+
+// đơn hàng
+$queryOrders = $conn->query("SELECT COUNT(*) AS total FROM DonHang");
+$rowOrders = $queryOrders->fetch_assoc();
+$totalOrders = $rowOrders['total'];
+
+// sách
+$queryBooks = $conn->query("SELECT COUNT(*) AS total FROM Sach");
+$rowBooks = $queryBooks->fetch_assoc();
+$totalBooks = $rowBooks['total'];
+
+// doanh thu
+$queryRevenue = $conn->query("SELECT SUM(TongTien) AS total FROM DonHang");
+$rowRevenue = $queryRevenue->fetch_assoc();
+$totalRevenue = $rowRevenue['total'];
 if ($totalRevenue == null) $totalRevenue = 0;
 ?>
-
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -22,93 +35,9 @@ if ($totalRevenue == null) $totalRevenue = 0;
     <meta charset="UTF-8">
     <title>Admin Dashboard</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admim.css">
     <style>
-    body {
-        margin: 0;
-        font-family: Arial;
-        background: #f4f6f9;
-        display: flex;
-    }
 
-    /* Sidebar */
-    .sidebar {
-        width: 250px;
-        background: #1e293b;
-        color: #fff;
-        height: 100vh;
-        position: fixed;
-        padding-top: 20px;
-    }
-
-    .sidebar h2 {
-        text-align: center;
-        margin-bottom: 20px;
-        font-size: 22px;
-    }
-
-    .sidebar a {
-        display: block;
-        padding: 12px 20px;
-        color: #d1d5db;
-        text-decoration: none;
-        font-size: 16px;
-    }
-
-    .sidebar a:hover {
-        background: #334155;
-        color: #fff;
-    }
-
-    /* Main content */
-    .main {
-        margin-left: 250px;
-        padding: 20px;
-        width: calc(100% - 250px);
-    }
-
-    .header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-    }
-
-    .cards {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
-    }
-
-    .card {
-        padding: 20px;
-        background: white;
-        border-radius: 10px;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        text-align: center;
-    }
-
-    .card h3 {
-        margin: 10px 0;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 20px;
-        background: white;
-        border-radius: 10px;
-        overflow: hidden;
-    }
-
-    th,
-    td {
-        padding: 12px;
-        border-bottom: 1px solid #ddd;
-    }
-
-    th {
-        background: #e2e8f0;
-    }
     </style>
 </head>
 

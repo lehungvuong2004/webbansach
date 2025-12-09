@@ -16,7 +16,7 @@ if (isset($_SESSION['HoTen'])) {
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Mini Bookstore — MinhTri Books</title>
+    <title>Mini Bookstore Store</title>
     <link rel="stylesheet" href="style.css" />
 </head>
 

@@ -59,11 +59,13 @@ if (isset($_GET['action']) && $_GET['action'] == 'clear') {
 ?>
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <title>Giỏ hàng | MinhTri Books</title>
     <link rel="stylesheet" href="style_giohang.css">
 </head>
+
 <body>
     <header class="cart-header">
         <h1>Giỏ hàng của bạn</h1>
@@ -76,44 +78,49 @@ if (isset($_GET['action']) && $_GET['action'] == 'clear') {
 
     <main class="cart-main">
         <?php if (empty($_SESSION['cart'])): ?>
-            <p>Giỏ hàng trống. <a href="sach.php">Mua ngay</a></p>
+        <p>Giỏ hàng trống. <a href="sach.php">Mua ngay</a></p>
         <?php else: ?>
-            <table border="1" cellpadding="10" cellspacing="0">
-                <tr>
-                    <th>Hình ảnh</th>
-                    <th>Tên sách</th>
-                    <th>Giá</th>
-                    <th>Số lượng</th>
-                    <th>Tạm tính</th>
-                    <th>Hành động</th>
-                </tr>
+        <table border="1" cellpadding="10" cellspacing="0">
+            <tr>
+                <th>Hình ảnh</th>
+                <th>Tên sách</th>
+                <th>Giá</th>
+                <th>Số lượng</th>
+                <th>Tạm tính</th>
+                <th>Hành động</th>
+            </tr>
 
-                <?php
+            <?php
                 $tongTien = 0;
                 foreach ($_SESSION['cart'] as $id => $item):
                     $tamTinh = $item['GiaBan'] * $item['quantity'];
                     $tongTien += $tamTinh;
                 ?>
-                <tr>
-                    <td><img src="<?= htmlspecialchars($item['HinhAnh']) ?>" width="70"></td>
-                    <td><?= htmlspecialchars($item['TenSach']) ?></td>
-                    <td><?= number_format($item['GiaBan'], 0, ',', '.') ?>₫</td>
-                    <td><?= $item['quantity'] ?></td>
-                    <td><?= number_format($tamTinh, 0, ',', '.') ?>₫</td>
-                    <td><a href="giohang.php?action=remove&id=<?= $id ?>">Xóa</a></td>
-                </tr>
-                <?php endforeach; ?>
+            <tr>
+                <td><img src="<?= htmlspecialchars($item['HinhAnh']) ?>" width="70"></td>
+                <td><?= htmlspecialchars($item['TenSach']) ?></td>
+                <td><?= number_format($item['GiaBan'], 0, ',', '.') ?>₫</td>
+                <td><?= $item['quantity'] ?></td>
+                <td><?= number_format($tamTinh, 0, ',', '.') ?>₫</td>
+                <td><a href="giohang.php?action=remove&id=<?= $id ?>">Xóa</a></td>
+            </tr>
+            <?php endforeach; ?>
 
-                <tr>
-                    <td colspan="4" align="right"><strong>Tổng cộng:</strong></td>
-                    <td colspan="2"><strong><?= number_format($tongTien, 0, ',', '.') ?>₫</strong></td>
-                </tr>
-            </table>
+            <tr>
+                <td colspan="4" align="right"><strong>Tổng cộng:</strong></td>
+                <td colspan="2"><strong><?= number_format($tongTien, 0, ',', '.') ?>₫</strong></td>
+            </tr>
+        </table>
 
-            <div style="margin-top:20px;">
-                <a href="giohang.php?action=clear" onclick="return confirm('Xóa toàn bộ giỏ hàng?')">🗑 Xóa tất cả</a> |
-                <a href="sach.php">⬅ Tiếp tục mua hàng</a>
-            </div>
+        <div style="margin-top:20px;">
+            <a href="giohang.php?action=clear" onclick="return confirm('Xóa toàn bộ giỏ hàng?')">🗑 Xóa tất cả</a> |
+            <a href="sach.php">⬅ Tiếp tục mua hàng</a>
+            <form action="vnpay_php/vnpay_create_payment.php" method="POST"
+                style="display: inline-block; margin-left: 10px;">
+                <input type="hidden" name="total_amount" value="<?php echo $tongTien; ?>">
+                <button type="submit" name="redirect" id="redirect" class="btn-vnpay">Thanh toán VNPAY</button>
+            </form>
+        </div>
         <?php endif; ?>
     </main>
 
@@ -121,4 +128,5 @@ if (isset($_GET['action']) && $_GET['action'] == 'clear') {
         © 2025 MinhTri Books
     </footer>
 </body>
+
 </html>
